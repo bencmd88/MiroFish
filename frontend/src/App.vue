@@ -1,9 +1,19 @@
 <template>
-  <router-view />
+  <!--
+    Wrap router-view in <KeepAlive> so that views marked with
+    @cache-component preserve their state across navigation.
+    The list of included component names is generated at build time
+    by vite-plugin-cache-components.
+  -->
+  <router-view v-slot="{ Component, route }">
+    <keep-alive :include="cachedComponents" :max="cacheMaxSize">
+      <component :is="Component" :key="route.fullPath" />
+    </keep-alive>
+  </router-view>
 </template>
 
 <script setup>
-// 使用 Vue Router 来管理页面
+import { cachedComponents, cacheMaxSize } from 'virtual:cache-components'
 </script>
 
 <style>

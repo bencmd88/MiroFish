@@ -1,3 +1,4 @@
+<!-- @cache-component -->
 <template>
   <div class="main-view">
     <!-- Header -->
