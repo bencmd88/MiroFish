@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "jasonhch-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "jason-hchsieh/marketplace"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "conductor@jasonhch-plugins": true
+  }
+}
